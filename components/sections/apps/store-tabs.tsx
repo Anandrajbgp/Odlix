@@ -150,9 +150,12 @@ export function StoreTabs() {
                         <button className="rounded-xl border border-[var(--platform-accent)]/35 bg-[var(--platform-accent)]/10 px-5 py-3 text-[10px] font-black uppercase tracking-[0.14em] text-[var(--platform-accent)] transition-all hover:bg-[var(--platform-accent)]/20 active:scale-95">
                           Install
                         </button>
-                        <button className="rounded-xl bg-foreground px-5 py-3 text-[10px] font-black uppercase tracking-[0.14em] text-background transition-all hover:opacity-90 active:scale-95">
+                        <Link
+                          href={`/api/pay?order_id=${encodeURIComponent(app.name)}&amount=${encodeURIComponent(app.price)}`}
+                          className="rounded-xl bg-foreground px-5 py-3 text-[10px] font-black uppercase tracking-[0.14em] text-background transition-all hover:opacity-90 active:scale-95"
+                        >
                           {app.price === "Free" ? "Open Details" : `Buy ${app.price}`}
-                        </button>
+                        </Link>
                       </div>
                     </div>
                   </motion.div>
