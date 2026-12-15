@@ -45,8 +45,9 @@ export async function GET(request: Request) {
         cart: JSON.parse(user.martProfile.cartData || "{}"),
       } : { orders: [], cart: {} },
     });
-  } catch (error: any) {
-    console.error("Dashboard data fetch error:", error);
-    return NextResponse.json({ message: error.message || "Internal server error" }, { status: 500 });
+  } catch (error: unknown) {
+    const err = error instanceof Error ? error : new Error(String(error));
+    console.error("Dashboard data fetch error:", err);
+    return NextResponse.json({ message: err.message || "Internal server error" }, { status: 500 });
   }
 }

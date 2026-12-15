@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, startTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { LayoutDashboard, User, BookOpen, Crown, Wallet, Award, Trophy, LogOut, TrendingUp, Users, ArrowUpRight, AlertCircle, BarChart2 } from "lucide-react";
+import { LayoutDashboard, User, BookOpen, Crown, Wallet, Award, Trophy, LogOut, Users, AlertCircle } from "lucide-react";
 
 const navTabs = [
   { name: "Dashboard", href: "/elearning/dashboard", icon: LayoutDashboard, active: true },
@@ -16,10 +16,43 @@ const navTabs = [
   { name: "Leaderboard", href: "/elearning/dashboard/leaderboard", icon: Trophy },
 ];
 
+interface ElearningUser {
+  id?: string;
+  name?: string;
+  email?: string;
+  phone?: string;
+  state?: string;
+  district?: string;
+  image?: string;
+  role?: string;
+}
+
+interface DashboardData {
+  user?: ElearningUser;
+  elearning?: {
+    courses?: unknown[];
+    progress?: Record<string, unknown>;
+    certificates?: unknown[];
+  };
+  mart?: {
+    orders?: unknown[];
+    cart?: Record<string, unknown>;
+  };
+}
+
 export default function ElearningDashboardPage() {
   const router = useRouter();
-  const [user, setUser] = useState<any>(null);
-  const [dashboardData, setDashboardData] = useState<any>(null);
+  const [user] = useState<ElearningUser | null>(() => {
+    if (typeof window === "undefined") return null;
+    const stored = localStorage.getItem("odlix_user");
+    if (!stored) return null;
+    try {
+      return JSON.parse(stored);
+    } catch {
+      return null;
+    }
+  });
+  const [dashboardData, setDashboardData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -30,8 +63,6 @@ export default function ElearningDashboardPage() {
     }
     try {
       const parsedUser = JSON.parse(stored);
-      setUser(parsedUser);
-
       // Fetch real database data
       fetch(`/api/user/dashboard-data?email=${encodeURIComponent(parsedUser.email)}`)
         .then(res => res.json())
@@ -39,14 +70,17 @@ export default function ElearningDashboardPage() {
           if (data.user) {
             setDashboardData(data);
           }
-          setLoading(false);
         })
         .catch(err => {
           console.error(err);
+        })
+        .finally(() => {
           setLoading(false);
         });
-    } catch (e) {
-      setLoading(false);
+    } catch {
+      startTransition(() => {
+        setLoading(false);
+      });
     }
   }, [router]);
 

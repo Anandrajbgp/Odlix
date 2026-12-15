@@ -3,7 +3,7 @@
 import { FormEvent, Suspense, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Mail, KeyRound, ArrowRight, ShieldCheck, RefreshCw, CheckCircle2, X } from "lucide-react";
+import { Mail, KeyRound, ShieldCheck, CheckCircle2, X } from "lucide-react";
 
 function LoginForm() {
   const router = useRouter();
@@ -39,9 +39,10 @@ function LoginForm() {
 
       setSuccessMsg("6-digit verification code sent to your email!");
       setStep("otp");
-    } catch (err: any) {
+    } catch (err: unknown) {
       setLoading(false);
-      setError(err.message || "Network error");
+      const e = err instanceof Error ? err : new Error(String(err));
+      setError(e.message || "Network error");
     }
   }
 
@@ -77,9 +78,10 @@ function LoginForm() {
         router.push(targetUrl);
         router.refresh();
       }, 1000);
-    } catch (err: any) {
+    } catch (err: unknown) {
       setLoading(false);
-      setError(err.message || "Verification failed");
+      const e = err instanceof Error ? err : new Error(String(err));
+      setError(e.message || "Verification failed");
     }
   }
 

@@ -19,7 +19,7 @@ import {
   ChevronDown,
   type LucideIcon
 } from "lucide-react";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useSyncExternalStore, startTransition } from "react";
 import { cn } from "@/lib/utils";
 import { usePathname, useRouter } from "next/navigation";
 
@@ -123,12 +123,17 @@ export function Navbar() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isDashboardDropdownOpen, setIsDashboardDropdownOpen] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-  useEffect(() => {
-    const user = typeof window !== "undefined" ? localStorage.getItem("odlix_user") : null;
-    setIsLoggedIn(!!user);
-  }, [pathname, isOpen]);
+  const userSnapshot = useSyncExternalStore(
+    (callback) => {
+      if (typeof window === "undefined") return () => {};
+      window.addEventListener("storage", callback);
+      return () => window.removeEventListener("storage", callback);
+    },
+    () => (typeof window !== "undefined" ? localStorage.getItem("odlix_user") : null),
+    () => null
+  );
+  const isLoggedIn = !!userSnapshot;
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 10);
@@ -139,7 +144,9 @@ export function Navbar() {
   const toggleMenu = () => setIsOpen(!isOpen);
 
   useEffect(() => {
-    setIsOpen(false);
+    startTransition(() => {
+      setIsOpen(false);
+    });
   }, [pathname]);
 
   const menuContainerRef = useRef<HTMLDivElement>(null);
@@ -444,7 +451,7 @@ export function Navbar() {
                           onClick={() => {
                             setIsOpen(false);
                             localStorage.removeItem("odlix_user");
-                            setIsLoggedIn(false);
+                            window.dispatchEvent(new Event("storage"));
                             router.push("/login");
                             router.refresh();
                           }}

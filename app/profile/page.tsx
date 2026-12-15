@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { User, Mail, Phone, MapPin, Building2, Image as ImageIcon, Save, CheckCircle2, ShieldCheck, ArrowLeft, TrendingUp, Wallet, Award, BookOpen } from "lucide-react";
+import { User, Mail, Phone, MapPin, Building2, Image as ImageIcon, Save, CheckCircle2, ShieldCheck, ArrowLeft, TrendingUp, Wallet, BookOpen } from "lucide-react";
 import Link from "next/link";
 
 const INDIAN_STATES_DISTRICTS: Record<string, string[]> = {
@@ -23,13 +23,23 @@ const INDIAN_STATES_DISTRICTS: Record<string, string[]> = {
 export default function ProfilePage() {
   const router = useRouter();
 
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [state, setState] = useState("");
-  const [district, setDistrict] = useState("");
-  const [image, setImage] = useState("");
-  const [role, setRole] = useState("USER");
+  const [initialUser] = useState(() => {
+    if (typeof window === "undefined") return null;
+    const stored = localStorage.getItem("odlix_user");
+    if (!stored) return null;
+    try {
+      return JSON.parse(stored);
+    } catch {
+      return null;
+    }
+  });
+
+  const [name, setName] = useState(initialUser?.name || "");
+  const [email, setEmail] = useState(initialUser?.email || "");
+  const [phone, setPhone] = useState(initialUser?.phone || "");
+  const [state, setState] = useState(initialUser?.state || "");
+  const [district, setDistrict] = useState(initialUser?.district || "");
+  const [image, setImage] = useState(initialUser?.image || "");
 
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -41,19 +51,6 @@ export default function ProfilePage() {
     const stored = localStorage.getItem("odlix_user");
     if (!stored) {
       router.replace("/login");
-    } else {
-      try {
-        const u = JSON.parse(stored);
-        setName(u.name || "");
-        setEmail(u.email || "");
-        setPhone(u.phone || "");
-        setState(u.state || "");
-        setDistrict(u.district || "");
-        setImage(u.image || "");
-        setRole(u.role || "USER");
-      } catch (e) {
-        console.error(e);
-      }
     }
   }, [router]);
 
@@ -80,9 +77,10 @@ export default function ProfilePage() {
       localStorage.setItem("odlix_user", JSON.stringify(data.user));
       setSuccess(true);
       setTimeout(() => setSuccess(false), 3000);
-    } catch (err: any) {
+    } catch (err: unknown) {
       setLoading(false);
-      setError(err.message || "Network error");
+      const e = err instanceof Error ? err : new Error(String(err));
+      setError(e.message || "Network error");
     }
   }
 
@@ -94,7 +92,7 @@ export default function ProfilePage() {
             <ArrowLeft className="h-4 w-4" /> Back to Home
           </Link>
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-[10px] sm:text-xs font-black uppercase tracking-widest text-cyan-400 shrink-0">
-            <ShieldCheck className="h-4 w-4" /> {role === "ADMIN" ? "Super Admin Profile" : "Verified User Profile"}
+            <ShieldCheck className="h-4 w-4" /> {initialUser?.role === "ADMIN" ? "Super Admin Profile" : "Verified User Profile"}
           </div>
         </div>
 

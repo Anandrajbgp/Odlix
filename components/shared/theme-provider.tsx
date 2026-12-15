@@ -34,15 +34,15 @@ function resolveInitialTheme(defaultTheme: "system" | Theme): Theme {
   return defaultTheme;
 }
 
-export function ThemeProvider({ children, defaultTheme = "system" }: ThemeProviderProps) {
-  const [theme, setThemeState] = React.useState<Theme>("light");
-  const [mounted, setMounted] = React.useState(false);
+const emptySubscribe = () => () => {};
 
-  React.useEffect(() => {
-    const initialTheme = resolveInitialTheme(defaultTheme);
-    setThemeState(initialTheme);
-    setMounted(true);
-  }, [defaultTheme]);
+export function ThemeProvider({ children, defaultTheme = "system" }: ThemeProviderProps) {
+  const [theme, setThemeState] = React.useState<Theme>(() => resolveInitialTheme(defaultTheme));
+  const mounted = React.useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   React.useEffect(() => {
     if (!mounted) {

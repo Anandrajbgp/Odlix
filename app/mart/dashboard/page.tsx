@@ -3,20 +3,30 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ShoppingBag, Wallet, Heart, MapPin, Package, ArrowRight, ShieldCheck, Truck, Clock } from "lucide-react";
+import { ShoppingBag, Wallet, Heart, Package, ShieldCheck, Truck } from "lucide-react";
+
+interface MartUser {
+  name?: string;
+  email?: string;
+}
 
 export default function MartDashboardOverview() {
   const router = useRouter();
-  const [user, setUser] = useState<any>(null);
+  const [user] = useState<MartUser | null>(() => {
+    if (typeof window === "undefined") return null;
+    const stored = localStorage.getItem("odlix_user");
+    if (!stored) return null;
+    try {
+      return JSON.parse(stored);
+    } catch {
+      return null;
+    }
+  });
 
   useEffect(() => {
     const stored = localStorage.getItem("odlix_user");
     if (!stored) {
       router.replace("/login");
-    } else {
-      try {
-        setUser(JSON.parse(stored));
-      } catch (e) {}
     }
   }, [router]);
 

@@ -64,7 +64,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       }
       return session;
     },
-    authorized({ auth, request: { nextUrl } }) {
+    authorized() {
       // Allow all routes through middleware since authentication is managed via Supabase OTP + localStorage + client guards
       return true;
     },

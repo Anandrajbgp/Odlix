@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
 
-export async function proxy(request: NextRequest) {
+export async function proxy() {
   // Since authentication is managed via Supabase OTP + localStorage + client-side guards,
   // we allow all requests through the proxy middleware.
   return NextResponse.next();

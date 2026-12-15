@@ -29,7 +29,8 @@ export async function PATCH(request: Request) {
     });
 
     return NextResponse.json({ success: true, user: updatedUser, message: "Profile updated successfully" });
-  } catch (error: any) {
-    return NextResponse.json({ message: error.message || "Internal server error" }, { status: 500 });
+  } catch (error: unknown) {
+    const err = error instanceof Error ? error : new Error(String(error));
+    return NextResponse.json({ message: err.message || "Internal server error" }, { status: 500 });
   }
 }

@@ -84,7 +84,7 @@ export async function POST(request: Request) {
           state = COALESCE(${state || null}, state),
           district = COALESCE(${district || null}, district)
         WHERE email = ${email}
-      `.catch((err) => {
+      `.catch((err: unknown) => {
         console.error("Raw SQL update error:", err);
       });
     }
@@ -118,7 +118,8 @@ export async function POST(request: Request) {
     }).catch(() => {});
 
     return NextResponse.json({ success: true, user, message: "Authentication successful" });
-  } catch (error: any) {
-    return NextResponse.json({ message: error.message || "Internal server error" }, { status: 500 });
+  } catch (error: unknown) {
+    const err = error instanceof Error ? error : new Error(String(error));
+    return NextResponse.json({ message: err.message || "Internal server error" }, { status: 500 });
   }
 }

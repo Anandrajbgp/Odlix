@@ -3,7 +3,7 @@
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Mail, KeyRound, ArrowRight, Sparkles, RefreshCw, User, Phone, MapPin, Building2, ShieldCheck, CheckCircle2, X } from "lucide-react";
+import { Mail, KeyRound, Sparkles, RefreshCw, User, Phone, MapPin, Building2, CheckCircle2, X } from "lucide-react";
 
 const INDIAN_STATES_DISTRICTS: Record<string, string[]> = {
   "Andhra Pradesh": ["Visakhapatnam", "Vijayawada", "Guntur", "Nellore", "Kurnool", "Tirupati", "Kakinada", "Rajahmundry", "Kadapa", "Anantapur", "Vizianagaram", "Eluru", "Ongole", "Nandyal", "Machilipatnam"],
@@ -82,9 +82,10 @@ export default function SignupPage() {
 
       setSuccessMsg("6-digit verification code sent to your email!");
       setStep("otp");
-    } catch (err: any) {
+    } catch (err: unknown) {
       setLoading(false);
-      setError(err.message || "Network error");
+      const e = err instanceof Error ? err : new Error(String(err));
+      setError(e.message || "Network error");
     }
   }
 
@@ -115,9 +116,10 @@ export default function SignupPage() {
         router.push(redirectUrl);
         router.refresh();
       }, 1000);
-    } catch (err: any) {
+    } catch (err: unknown) {
       setLoading(false);
-      setError(err.message || "Verification failed");
+      const e = err instanceof Error ? err : new Error(String(err));
+      setError(e.message || "Verification failed");
     }
   }
 

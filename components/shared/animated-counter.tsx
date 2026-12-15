@@ -50,8 +50,6 @@ export function AnimatedCounter({
     let rafId = 0;
     const start = performance.now();
 
-    setValue(0);
-
     const step = (now: number) => {
       const elapsed = now - start;
       const progress = elapsed >= durationMs ? 1 : elapsed / durationMs;

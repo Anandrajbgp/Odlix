@@ -79,7 +79,8 @@ export async function POST(request: Request) {
       success: true,
       message: resendApiKey ? "6-digit OTP sent to your email successfully" : `6-digit OTP generated successfully (Dev code: ${otp})`
     });
-  } catch (error: any) {
-    return NextResponse.json({ message: error.message || "Internal server error" }, { status: 500 });
+  } catch (error: unknown) {
+    const err = error instanceof Error ? error : new Error(String(error));
+    return NextResponse.json({ message: err.message || "Internal server error" }, { status: 500 });
   }
 }

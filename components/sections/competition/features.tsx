@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 
 type TestLibraryItem = {
@@ -18,19 +18,13 @@ const testLibrary: TestLibraryItem[] = [
 ];
 
 export function Features() {
-  const [query, setQuery] = useState("");
-
-  useEffect(() => {
+  const [query, setQuery] = useState(() => {
     if (typeof window === "undefined") {
-      return;
+      return "";
     }
-
     const searchParams = new URLSearchParams(window.location.search);
-    const initialQuery = searchParams.get("query");
-    if (initialQuery !== null) {
-      setQuery(initialQuery);
-    }
-  }, []);
+    return searchParams.get("query") || "";
+  });
 
   const filteredTests = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();

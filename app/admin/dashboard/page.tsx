@@ -1,24 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ShieldAlert, Users, ShoppingBag, BookOpen, Trophy, TrendingUp, LogOut, ArrowRight, CheckCircle2 } from "lucide-react";
 
 export default function AdminDashboardPage() {
   const router = useRouter();
-  const [user, setUser] = useState<any>(null);
 
   useEffect(() => {
     const stored = localStorage.getItem("odlix_user");
     if (stored) {
       try {
         const u = JSON.parse(stored);
-        setUser(u);
         if (u.email?.toLowerCase() !== "team.odlix@gmail.com") {
           router.push("/elearning/dashboard");
         }
-      } catch (e) {
+      } catch {
         router.push("/login");
       }
     } else {
