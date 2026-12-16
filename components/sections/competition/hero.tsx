@@ -52,7 +52,7 @@ export function Hero() {
 
           {/* Secondary Button - Light gray with dark slate text */}
           <Link
-            href="/competition/mock-tests"
+            href="/competition/exams"
             className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-bold text-sm shadow-sm active:scale-95 transition-all hover:bg-slate-200"
             style={{ backgroundColor: "#F1F5F9", border: "1px solid #CBD5E1", color: "#0F172A" }}
           >
