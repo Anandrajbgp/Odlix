@@ -72,13 +72,25 @@ export default async function PackageDetailPage({ params }: PageProps) {
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                href="/signup"
-                className="btn-pill-primary bg-[#6366F1] hover:bg-[#4F46E5] text-white shadow-md active:scale-95 transition-all text-sm font-bold"
-              >
-                {isLifeMastery ? "Unlock Life Mastery" : `Enroll in ${packageDetail.name}`}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              {isLifeMastery ? (
+                <Link
+                  href="/signup"
+                  className="btn-pill-primary bg-[#6366F1] hover:bg-[#4F46E5] text-white shadow-md active:scale-95 transition-all text-sm font-bold"
+                >
+                  Unlock Life Mastery
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              ) : (
+                <Link
+                  href={`https://odlixweb.vercel.app/?amount=${packageDetail.price}&package=${packageDetail.slug}`}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="btn-pill-primary bg-[#6366F1] hover:bg-[#4F46E5] text-white shadow-md active:scale-95 transition-all text-sm font-bold"
+                >
+                  Enroll in {packageDetail.name}
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              )}
               <Link
                 href="/elearning"
                 className="btn-pill-secondary hover:bg-slate-200 active:scale-95 transition-all text-sm font-bold"
@@ -157,13 +169,25 @@ export default async function PackageDetailPage({ params }: PageProps) {
             </div>
 
             <div className="mt-10 flex flex-wrap items-center gap-4 border-t border-[#E2E8F0] pt-8">
-              <Link
-                href="/signup"
-                className="btn-pill-primary bg-[#6366F1] hover:bg-[#4F46E5] text-white shadow-md active:scale-95 transition-all text-sm font-bold"
-              >
-                Enroll Now
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              {isLifeMastery ? (
+                <Link
+                  href="/signup"
+                  className="btn-pill-primary bg-[#6366F1] hover:bg-[#4F46E5] text-white shadow-md active:scale-95 transition-all text-sm font-bold"
+                >
+                  Enroll Now
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              ) : (
+                <Link
+                  href={`https://odlixweb.vercel.app/?amount=${packageDetail.price}&package=${packageDetail.slug}`}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="btn-pill-primary bg-[#6366F1] hover:bg-[#4F46E5] text-white shadow-md active:scale-95 transition-all text-sm font-bold"
+                >
+                  Enroll Now
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              )}
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#475569]">
                 {isLifeMastery ? "Complete core package. Build values. Lead with clarity." : "Start today. Execute hard. Level up fast."}
               </p>
