@@ -23,10 +23,7 @@ export function AiGuidance() {
     <section className="relative overflow-hidden bg-transparent py-8 md:py-12 text-[#0F172A]">
       <div className="container relative z-10 mx-auto px-4 max-w-6xl">
         <div className="mb-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#0D9488]/30 bg-[#F0FDFA] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wide text-[#0D9488] shadow-sm mb-2">
-            <Sparkles className="h-3.5 w-3.5 text-[#0D9488]" />
-            AI Mentor Engine
-          </span>
+
           <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A] md:text-4xl">
             Smart Analysis, Faster Selection
           </h2>

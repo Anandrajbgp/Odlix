@@ -28,9 +28,7 @@ export function Pricing() {
     <section id="plans" className="relative overflow-hidden bg-transparent py-8 md:py-12 text-[#0F172A]">
       <div className="container relative z-10 mx-auto px-4 max-w-6xl">
         <div className="mb-8 text-center">
-          <span className="text-[#0D9488] font-extrabold tracking-wide text-xs uppercase mb-1 block">
-            Flexible Aspirant Passes
-          </span>
+
           <h2 className="text-2xl font-extrabold tracking-tight text-[#0F172A] md:text-4xl">Plans for Every Aspirant</h2>
           <p className="mt-1 text-xs sm:text-sm font-semibold text-[#475569]">Choose based on your preparation stage and target exam timeline.</p>
         </div>
