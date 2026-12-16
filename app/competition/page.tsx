@@ -11,9 +11,9 @@ export default function CompetitionPage() {
     <div className="bg-transparent min-h-screen transition-colors duration-300">
       <Hero />
       <SectionDivider />
-      <Stats />
-      <SectionDivider />
       <Features />
+      <SectionDivider />
+      <Stats />
       <SectionDivider />
       <AiGuidance />
       <SectionDivider />
