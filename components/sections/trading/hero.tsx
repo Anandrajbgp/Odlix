@@ -1,4 +1,4 @@
-"client";
+"use client";
 
 import { motion } from "framer-motion";
 import { Smartphone, Monitor, Apple } from "lucide-react";
