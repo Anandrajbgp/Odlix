@@ -26,23 +26,23 @@ export function Hero() {
             >
               <button
                 type="button"
-                className="group flex items-center gap-2 rounded-full border border-[#10B981]/40 bg-[#ECFDF5] px-4 py-2.5 text-xs font-bold uppercase tracking-tight text-[#0F172A] transition-all hover:bg-slate-200 cursor-pointer shadow-sm"
+                className="group flex items-center gap-2 rounded-full border border-slate-300 bg-slate-50 px-4 py-2.5 text-xs font-bold uppercase tracking-tight text-[#0F172A] transition-all hover:bg-slate-100 cursor-pointer shadow-sm"
               >
-                <Smartphone className="h-4 w-4 text-[#10B981]" />
+                <Smartphone className="h-4 w-4 text-[#0F172A]" />
                 <span>Download App</span>
               </button>
               <button
                 type="button"
-                className="group flex items-center gap-2 rounded-full border border-[#10B981]/40 bg-[#ECFDF5] px-4 py-2.5 text-xs font-bold uppercase tracking-tight text-[#0F172A] transition-all hover:bg-slate-200 cursor-pointer shadow-sm"
+                className="group flex items-center gap-2 rounded-full border border-slate-300 bg-slate-50 px-4 py-2.5 text-xs font-bold uppercase tracking-tight text-[#0F172A] transition-all hover:bg-slate-100 cursor-pointer shadow-sm"
               >
-                <Monitor className="h-4 w-4 text-[#10B981]" />
+                <Monitor className="h-4 w-4 text-[#0F172A]" />
                 <span>Download App</span>
               </button>
               <button
                 type="button"
-                className="group flex items-center gap-2 rounded-full border border-[#10B981]/40 bg-[#ECFDF5] px-4 py-2.5 text-xs font-bold uppercase tracking-tight text-[#0F172A] transition-all hover:bg-slate-200 cursor-pointer shadow-sm"
+                className="group flex items-center gap-2 rounded-full border border-slate-300 bg-slate-50 px-4 py-2.5 text-xs font-bold uppercase tracking-tight text-[#0F172A] transition-all hover:bg-slate-100 cursor-pointer shadow-sm"
               >
-                <Apple className="h-4 w-4 text-[#10B981]" />
+                <Apple className="h-4 w-4 text-[#0F172A]" />
                 <span>Download App</span>
               </button>
             </motion.div>
