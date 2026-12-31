@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { Search, Monitor, Smartphone, Link as LinkIcon, Sparkles } from "lucide-react";
+import { Search, Monitor, Smartphone, Link as LinkIcon, Sparkles, Briefcase } from "lucide-react";
 
 const featuredSites = [
   {
@@ -40,9 +40,20 @@ export function Hero() {
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-[#0F172A] mb-3">
             Useful <span className="text-[#0284C7]">Websites</span>
           </h1>
-          <p className="text-[#475569] text-xs sm:text-sm font-semibold max-w-xl mx-auto">
+          <p className="text-[#475569] text-xs sm:text-sm font-semibold max-w-xl mx-auto mb-4">
             Handpicked websites for productivity, learning, design, and daily tools — all in one clean directory.
           </p>
+
+          {/* Vacancy Check Banner Link */}
+          <div className="inline-block">
+            <Link
+              href="/sarkari-result"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-red-600 to-orange-600 text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg hover:from-red-700 hover:to-orange-700 transition-all border border-red-400/30"
+            >
+              <Briefcase className="w-4 h-4 animate-pulse text-yellow-300" />
+              <span>For vacancy check visit here</span>
+            </Link>
+          </div>
         </div>
 
         {/* Clean Search Input */}
